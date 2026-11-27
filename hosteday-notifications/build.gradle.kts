@@ -1,17 +1,17 @@
+import com.vanniktech.maven.publish.SonatypeHost
+
 plugins {
     id("org.jetbrains.kotlin.jvm")
     id("org.jetbrains.kotlin.plugin.serialization")
-    id("maven-publish")
+    id("com.vanniktech.maven.publish")
 }
 
-group = "com.github.mustafa3max"
+group = "com.hosteday"
 version = "1.0.1"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
-    withSourcesJar()
-    withJavadocJar()
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
@@ -31,29 +31,34 @@ dependencies {
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.0")
 }
 
-publishing {
-    publications {
-        create<MavenPublication>("release") {
-            from(components["java"])
-            groupId = project.group.toString()
-            artifactId = project.name
-            version = project.version.toString()
-            pom {
-                name.set("HosteDay Notifications SDK")
-                description.set("Push notification device token and topic subscription client for HosteDay.")
-                url.set("https://hosteday.com/sdks/hosteday-kotlin")
-                licenses {
-                    license {
-                        name.set("MIT License")
-                        url.set("https://opensource.org/licenses/MIT")
-                    }
-                }
-                scm {
-                    url.set("https://github.com/mustafa3max/hosteday-kotlin")
-                    connection.set("scm:git:git://github.com/mustafa3max/hosteday-kotlin.git")
-                    developerConnection.set("scm:git:ssh://github.com/mustafa3max/hosteday-kotlin.git")
-                }
+mavenPublishing {
+    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, automaticRelease = true)
+    signAllPublications()
+    coordinates("com.hosteday", project.name, "1.0.1")
+
+    pom {
+        name.set("HosteDay Notifications SDK")
+        description.set("Push notification device token and topic subscription client for HosteDay.")
+        inceptionYear.set("2026")
+        url.set("https://hosteday.com/sdks/hosteday-kotlin")
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/licenses/MIT")
+                distribution.set("repo")
             }
+        }
+        developers {
+            developer {
+                id.set("mustafa3max")
+                name.set("Mustafa Max")
+                url.set("https://github.com/mustafa3max")
+            }
+        }
+        scm {
+            url.set("https://github.com/mustafa3max/hosteday-kotlin")
+            connection.set("scm:git:git://github.com/mustafa3max/hosteday-kotlin.git")
+            developerConnection.set("scm:git:ssh://git@github.com/mustafa3max/hosteday-kotlin.git")
         }
     }
 }

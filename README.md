@@ -1,5 +1,6 @@
 # HosteDay Kotlin & Android SDK
 
+[![Maven Central](https://img.shields.io/maven-central/v/com.hosteday/hosteday-core.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/com.hosteday/hosteday-core)
 [![](https://jitpack.io/v/mustafa3max/hosteday-kotlin.svg)](https://jitpack.io/#mustafa3max/hosteday-kotlin)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -13,7 +14,30 @@ Official Kotlin and Android SDK for the **HosteDay Cloud Platform** — providin
 
 ## Installation
 
-### 1. Add JitPack to your repositories
+### Option 1: Maven Central (Recommended)
+
+Ensure `mavenCentral()` is present in your root `settings.gradle.kts`, then add the modules you need in your app module's `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    // Core HTTP, Auth, Config & Background Jobs (Pure Kotlin/JVM)
+    implementation("com.hosteday:hosteday-core:1.0.1")
+
+    // Realtime WebSockets, Private & Presence Channels (Pure Kotlin/JVM)
+    implementation("com.hosteday:hosteday-realtime:1.0.1")
+
+    // Push Notifications Device Token & Topic Client (Pure Kotlin/JVM)
+    implementation("com.hosteday:hosteday-notifications:1.0.1")
+
+    // Android Platform Integration (Encrypted Auth Storage, Connectivity & FCM Service)
+    implementation("com.hosteday:hosteday-android:1.0.1")
+
+    // Jetpack Compose Widgets (Connectivity Banner, Feature Paywall)
+    implementation("com.hosteday:hosteday-compose:1.0.1")
+}
+```
+
+### Option 2: JitPack
 
 In your root `settings.gradle.kts`:
 
@@ -28,25 +52,14 @@ dependencyResolutionManagement {
 }
 ```
 
-### 2. Add the SDK dependencies
-
 In your app module's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    // Core HTTP, Auth, Config & Background Jobs (Pure Kotlin/JVM)
     implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-core:v1.0.1")
-
-    // Realtime WebSockets, Private & Presence Channels (Pure Kotlin/JVM)
     implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-realtime:v1.0.1")
-
-    // Push Notifications Device Token & Topic Client (Pure Kotlin/JVM)
     implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-notifications:v1.0.1")
-
-    // Android Platform Integration (Encrypted Auth Storage, Connectivity & FCM Service)
     implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-android:v1.0.1")
-
-    // Jetpack Compose Widgets (Connectivity Banner, Feature Paywall)
     implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-compose:v1.0.1")
 }
 ```
