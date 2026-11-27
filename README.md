@@ -3,6 +3,8 @@
 [![](https://jitpack.io/v/mustafa3max/hosteday-kotlin.svg)](https://jitpack.io/#mustafa3max/hosteday-kotlin)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
+Official SDK Page & Documentation: **[https://hosteday.com/sdks/hosteday-kotlin](https://hosteday.com/sdks/hosteday-kotlin)**
+
 Official Kotlin and Android SDK for the **HosteDay Cloud Platform** — providing authentication, typed HTTP & filtered queries, Pusher/Reverb-compatible Realtime WebSockets & Presence channels, Firebase Cloud Messaging (FCM) push notifications, background jobs, and Jetpack Compose UI helpers.
 
 > **نظرة عامة بالعربية:** حزمة تطوير Kotlin و Android الرسمية لمنصة **HosteDay** السحابية. تدعم المصادقة الكاملة، استعلامات البيانات والفلاتر، البث الفوري وقنوات التواجد (WebSockets & Presence)، الإشعارات الفورية (FCM)، المهام الخلفية، ومكوّنات Jetpack Compose الجاهزة.
@@ -33,19 +35,19 @@ In your app module's `build.gradle.kts`:
 ```kotlin
 dependencies {
     // Core HTTP, Auth, Config & Background Jobs (Pure Kotlin/JVM)
-    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-core:1.0.0")
+    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-core:v1.0.1")
 
     // Realtime WebSockets, Private & Presence Channels (Pure Kotlin/JVM)
-    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-realtime:1.0.0")
+    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-realtime:v1.0.1")
 
     // Push Notifications Device Token & Topic Client (Pure Kotlin/JVM)
-    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-notifications:1.0.0")
+    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-notifications:v1.0.1")
 
     // Android Platform Integration (Encrypted Auth Storage, Connectivity & FCM Service)
-    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-android:1.0.0")
+    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-android:v1.0.1")
 
     // Jetpack Compose Widgets (Connectivity Banner, Feature Paywall)
-    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-compose:1.0.0")
+    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-compose:v1.0.1")
 }
 ```
 
@@ -253,6 +255,14 @@ val job = Hosteday.jobs.dispatch(
    ```bash
    ./gradlew :sample-app:installDebug
    ```
+
+---
+
+## Links & Documentation
+
+- **Official SDK Page & Documentation:** [https://hosteday.com/sdks/hosteday-kotlin](https://hosteday.com/sdks/hosteday-kotlin)
+- **GitHub Repository:** [https://github.com/mustafa3max/hosteday-kotlin](https://github.com/mustafa3max/hosteday-kotlin)
+- **JitPack Package:** [https://jitpack.io/#mustafa3max/hosteday-kotlin](https://jitpack.io/#mustafa3max/hosteday-kotlin)
 
 ---
 

@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.github.mustafa3max"
-version = "1.0.0"
+version = "1.0.1"
 
 android {
     namespace = "com.hosteday.sdk.compose"
@@ -65,12 +65,17 @@ afterEvaluate {
                 pom {
                     name.set("HosteDay Compose SDK")
                     description.set("Jetpack Compose UI widgets (Connectivity Banner, Feature Paywall) for HosteDay.")
-                    url.set("https://github.com/mustafa3max/hosteday-kotlin")
+                    url.set("https://hosteday.com/sdks/hosteday-kotlin")
                     licenses {
                         license {
                             name.set("MIT License")
                             url.set("https://opensource.org/licenses/MIT")
                         }
+                    }
+                    scm {
+                        url.set("https://github.com/mustafa3max/hosteday-kotlin")
+                        connection.set("scm:git:git://github.com/mustafa3max/hosteday-kotlin.git")
+                        developerConnection.set("scm:git:ssh://github.com/mustafa3max/hosteday-kotlin.git")
                     }
                 }
             }
