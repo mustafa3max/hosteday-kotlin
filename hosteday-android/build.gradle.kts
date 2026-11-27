@@ -2,7 +2,11 @@ plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.serialization")
+    id("maven-publish")
 }
+
+group = "com.github.mustafa3max"
+version = "1.0.0"
 
 android {
     namespace = "com.hosteday.sdk.android"
@@ -19,6 +23,13 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+    }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+            withJavadocJar()
+        }
     }
 }
 
@@ -38,4 +49,28 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.0")
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
+                from(components["release"])
+                groupId = project.group.toString()
+                artifactId = project.name
+                version = project.version.toString()
+                pom {
+                    name.set("HosteDay Android SDK")
+                    description.set("Android platform bindings, EncryptedSharedPreferences auth storage, and FCM integration for HosteDay.")
+                    url.set("https://github.com/mustafa3max/hosteday-kotlin")
+                    licenses {
+                        license {
+                            name.set("MIT License")
+                            url.set("https://opensource.org/licenses/MIT")
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

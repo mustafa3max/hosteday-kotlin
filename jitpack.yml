@@ -1,0 +1,6 @@
+jdk:
+  - openjdk21
+before_install:
+  - chmod +x gradlew
+install:
+  - ./gradlew :hosteday-core:publishToMavenLocal :hosteday-realtime:publishToMavenLocal :hosteday-notifications:publishToMavenLocal :hosteday-android:publishToMavenLocal :hosteday-compose:publishToMavenLocal -x test

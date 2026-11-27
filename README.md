@@ -1,132 +1,261 @@
-# HosteDay Kotlin / Android SDK (`hosteday_kotlin`)
+# HosteDay Kotlin & Android SDK
 
-Official Kotlin / Android SDK for the HosteDay platform, matching the architecture, security policies, protocols, and behavior of standard `hosteday_flutter v2.4.0`.
+Official Kotlin and Android SDK for the **HosteDay Cloud Platform** — providing authentication, typed HTTP & filtered queries, Pusher/Reverb-compatible Realtime WebSockets & Presence channels, Firebase Cloud Messaging (FCM) push notifications, background jobs, and Jetpack Compose UI helpers.
 
----
+> **نظرة عامة بالعربية:** حزمة تطوير Kotlin و Android الرسمية لمنصة **HosteDay** السحابية. تدعم المصادقة الكاملة، استعلامات البيانات والفلاتر، البث الفوري وقنوات التواجد (WebSockets & Presence)، الإشعارات الفورية (FCM)، المهام الخلفية، ومكوّنات Jetpack Compose الجاهزة.
 
-## English Documentation
-
-### 📦 Modular Architecture
-`hosteday_kotlin` is designed as a multi-module Kotlin SDK:
-- **`hosteday-core`**: Pure Kotlin JVM module (no Android dependencies). Features configuration parsing, URL resolver with origin locking & path traversal rejection, HTTP engine with strict filter/query rules, authentication flow, background jobs client, and thread-safe facade initialization.
-- **`hosteday-realtime`**: Pusher v7 / Laravel Reverb compatible WebSocket client with dynamic channel authorization delegate, heartbeat ping/pong timer (120s inactivity / 30s pong timeout), automatic reconnect with exponential backoff, and presence channels.
-- **`hosteday-notifications`**: Device token registration & unregistration with automatic HTTP 404 fallback mechanism to `/api/device-tokens`.
-- **`hosteday-android`**: Android-specific implementations (`EncryptedSharedPreferences` for token storage, `ConnectivityManager.NetworkCallback` for live connection tracking, asset configuration loader).
-- **`hosteday-compose`**: Jetpack Compose UI components (`HostedayConnectivityBanner`, `FeaturePaywallScreen`).
-- **`sample-app`**: Sample Android application demonstrating full SDK integration.
+[![JitPack](https://jitpack.io/v/mustafa3max/hosteday-kotlin.svg)](https://jitpack.io/#mustafa3max/hosteday-kotlin)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ---
 
-### 🚀 Quick Start & Initialization
+## Installation
 
-#### 1. Zero-Config / Standard Initialization (Android)
+### 1. Add JitPack to your repositories
+
+In your root `settings.gradle.kts`:
+
+```kotlin
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+```
+
+### 2. Add the SDK dependencies
+
+In your app module's `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    // Core HTTP, Auth, Config & Background Jobs (Pure Kotlin/JVM)
+    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-core:1.0.0")
+
+    // Realtime WebSockets, Private & Presence Channels (Pure Kotlin/JVM)
+    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-realtime:1.0.0")
+
+    // Push Notifications Device Token & Topic Client (Pure Kotlin/JVM)
+    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-notifications:1.0.0")
+
+    // Android Platform Integration (Encrypted Auth Storage, Connectivity & FCM Service)
+    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-android:1.0.0")
+
+    // Jetpack Compose Widgets (Connectivity Banner, Feature Paywall)
+    implementation("com.github.mustafa3max.hosteday-kotlin:hosteday-compose:1.0.0")
+}
+```
+
+---
+
+## Quick Start
+
+### Android (Recommended — Zero Boilerplate)
+
+1. Download `hosteday_config.json` from your HosteDay dashboard and place it in `app/src/main/assets/hosteday_config.json`.
+2. Initialize the SDK once in your `Application` or `MainActivity`:
+
 ```kotlin
 import com.hosteday.sdk.android.HostedayAndroid
+
+// Reads app/src/main/assets/hosteday_config.json automatically
+HostedayAndroid.initialize(context = applicationContext)
+```
+
+### Pure Kotlin / JVM
+
+```kotlin
 import com.hosteday.sdk.core.Hosteday
 import com.hosteday.sdk.core.config.HostedayConfig
+import com.hosteday.sdk.realtime.HostedayRealtimeClient
+import com.hosteday.sdk.notifications.HostedayNotificationClient
 
-// Initialize using assets/config/hosteday.json or custom config
-HostedayAndroid.initialize(
-    context = applicationContext,
-    config = HostedayConfig(
-        projectDomain = "myhost.hosteday.com",
-        apiToken = "your-api-token",
-        pusherKey = "your-pusher-key",
-        connectRealtime = true
-    )
+val config = HostedayConfig(
+    projectDomain = "your-app.hosteday.com",
+    apiToken = "YOUR_API_TOKEN",
+    realtimeHost = "ws1.hosteday.com",
+    realtimePort = 443,
+    realtimeScheme = "wss",
+    pusherKey = "YOUR_PUSHER_APP_KEY"
+)
+
+Hosteday.initializeApp(
+    config = config,
+    realtimeClientFactory = { client -> HostedayRealtimeClient(client.config, client.httpClient) },
+    notificationClientFactory = { client -> HostedayNotificationClient(client.httpClient) }
 )
 ```
 
-#### 2. Static Facade Usage
-```kotlin
-// Auth Operations
-val authResponse = Hosteday.auth.signInWithEmailAndPassword("user@example.com", "secret")
-val currentUser = Hosteday.auth.currentUser
-Hosteday.auth.signOut()
+---
 
-// HTTP Engine & Pagination
-val page = Hosteday.http.getPage(
-    endpoint = "products",
+## Usage Examples
+
+### 1. Authentication
+
+```kotlin
+// Sign in with email & password (automatically syncs FCM token & connects realtime)
+val loginResponse = Hosteday.auth.signInWithEmailAndPassword(
+    email = "user@example.com",
+    password = "secret-password"
+)
+
+// Register a new user
+val registerResponse = Hosteday.auth.createUserWithEmailAndPassword(
+    email = "newuser@example.com",
+    password = "secret-password",
+    name = "Jane Doe"
+)
+
+// Observe auth state changes (StateFlow<HostedayUser?>)
+Hosteday.auth.authStateChanges.collect { user ->
+    if (user != null) {
+        println("Signed in as: ${user.name} (${user.email})")
+    } else {
+        println("Signed out")
+    }
+}
+```
+
+### 2. Data Operations & Filters (`GET`, `POST`, `PATCH`, `DELETE`)
+
+```kotlin
+import com.hosteday.sdk.core.http.HostedayFilter
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+
+// Index with filters & search
+val activeAuctions = Hosteday.http.get(
+    endpoint = "/api/auctions",
     withAuth = true,
-    search = "phone"
-) { jsonObject ->
-    jsonObject["name"]?.jsonPrimitive?.content ?: ""
-}
-
-// Realtime Presence Channels
-val presenceChannel = Hosteday.realtime?.subscribePresence("room-1")
-presenceChannel?.listenPresenceMembersList { members ->
-    println("Active members count: ${members.size}")
-}
-
-// Background Jobs
-val job = Hosteday.jobs.dispatch("GenerateReportJob", mapOf("format" to "pdf"))
-val jobStatus = Hosteday.jobs.getStatus(job.id)
-
-// Connectivity & Feature Flags
-val isOnline = Hosteday.isOnline
-val pushEnabled = Hosteday.features.pushNotifications
-```
-
----
-
-### 🛡️ Security Policies & Rules
-1. **Origin Lock:** Any absolute URL passed to HTTP methods is verified against `apiBaseUrl` origin to prevent header/token leakage.
-2. **Path Traversal Rejection:** URL paths containing `..`, `.`, `%2e%2e`, `%2f`, `\`, fragments (`#`), or `userInfo` are strictly rejected with an `IllegalArgumentException`.
-3. **Filter Encoding:** Supports index GET filters up to 20 rules matching regex `^[a-zA-Z0-9_]+$` and maximum 100 values per filter list encoded in Laravel format (`filters[status]=active` or `filters[status][]=active&filters[status][]=pending`).
-4. **401 Authorization Pre-check:** If a request requires `withAuth = true` and no auth token is present, `HostedayAuthException(401)` is thrown before initiating the network call.
-
----
-
-## التوثيق باللغة العربية (Arabic Documentation)
-
-# حزمة مكتبة `hosteday_kotlin` الرسمية لمنصة HosteDay
-
-مكتبة **Kotlin / Android SDK** رسمية ومتكاملة لمنصة HosteDay، مطابقة تماماً للمرجع القياسي `hosteday_flutter v2.4.0`.
-
----
-
-## 🏗️ البنية المعيارية (Modular Architecture)
-1. **`hosteday-core`**: نواة Kotlin خالصة تحتوي الإعدادات، محرك الشبكات CRUD، إدارة جلسات المستخدم والمصادقة، المهام الخلفية، وسياسات الأمان للروابط.
-2. **`hosteday-realtime`**: محرك WebSockets متوافق مع Pusher v7 / Laravel Reverb، يدعم قنوات التواجد (Presence) ومفوض المصادقة الديناميكي للروابط الخاصة (`/api/broadcasting/auth-manual`).
-3. **`hosteday-notifications`**: مزامنة توكنات الأجهزة مع آلية التراجع التلقائي 404 Fallback نحو `/api/device-tokens`.
-4. **`hosteday-android`**: التخزين المشفر عبر `EncryptedSharedPreferences` ومراقبة الاتصال عبر `ConnectivityManager`.
-5. **`hosteday-compose`**: مكونات Jetpack Compose جاهزة للاتصال وأعلام الميزات (`HostedayConnectivityBanner` و `FeaturePaywallScreen`).
-6. **`sample-app`**: تطبيق Android نموذجي متكامل.
-
----
-
-## 💻 مثال الاستخدام (Usage Example)
-
-```kotlin
-// التهيئة عبر تطبيق أندرويد
-HostedayAndroid.initialize(
-    context = context,
-    config = HostedayConfig(
-        projectDomain = "company.hosteday.com",
-        apiToken = "X-Api-Token-Value"
-    )
+    filters = listOf(HostedayFilter("status", "active"))
 )
 
-// استدعاء المصادقة
-val response = Hosteday.auth.signInWithEmailAndPassword("user@domain.com", "password")
+// Show single record by ID
+val auction = Hosteday.http.get(
+    endpoint = "/api/auctions",
+    id = "1",
+    withAuth = true
+)
 
-// الاشتراك في قناة التواجد اللحظية
-val presence = Hosteday.realtime?.subscribePresence("chat-room")
-presence?.listenPresenceMembersList { members ->
-    // استلام قائمة الأعضاء المتواجدين حالياً
+// Create a record
+Hosteday.http.post(
+    endpoint = "/api/auction_bids",
+    body = buildJsonObject {
+        put("auction_id", "1")
+        put("amount", 1050.0)
+        put("increment", 50.0)
+    },
+    withAuth = true
+)
+
+// Update a record
+Hosteday.http.patch(
+    endpoint = "/api/auctions/1",
+    body = buildJsonObject {
+        put("current_price", 1050.0)
+        put("winner_name", "Jane Doe")
+    },
+    withAuth = true
+)
+
+// Delete a record
+Hosteday.http.delete(endpoint = "/api/auction_bids/42", withAuth = true)
+```
+
+### 3. Realtime WebSockets & Presence Channels
+
+```kotlin
+import com.hosteday.sdk.realtime.HostedayRealtimeClient
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+
+val realtime = Hosteday.realtime as HostedayRealtimeClient
+realtime.connect()
+
+// Subscribe to a private channel (auto-prefixed to "private-orders.1")
+val privateChannel = realtime.subscribe("private-orders.1")
+privateChannel.bind("OrderUpdated") { data ->
+    println("Private update: $data")
 }
+
+// Subscribe to a presence channel (auto-prefixed to "presence-auction.1")
+val presenceChannel = realtime.subscribePresence("auction.1")
+presenceChannel.listenPresenceMembersList { members ->
+    println("Online participants: ${members.size}")
+}
+presenceChannel.bind("AuctionBidPlaced") { data ->
+    println("New bid received: $data")
+}
+
+// Publish an authenticated presence event via server endpoint
+Hosteday.publishPresenceEvent(
+    channel = "auction.1",
+    event = "AuctionBidPlaced",
+    payload = buildJsonObject {
+        put("auction_id", "1")
+        put("amount", 1100.0)
+    }
+)
+```
+
+### 4. Push Notifications (FCM)
+
+```kotlin
+// Sync FCM device token (automatically includes Bearer auth when signed in)
+Hosteday.notifications?.syncDeviceToken(deviceToken = fcmToken)
+
+// Subscribe to a broadcast topic (e.g. "all")
+Hosteday.notifications?.subscribeToTopic("all")
+
+// Unregister device token on logout
+Hosteday.notifications?.unregisterDeviceToken(action = "unlink", logoutOnly = true)
+```
+
+### 5. Background Jobs
+
+```kotlin
+val job = Hosteday.jobs.dispatch(
+    jobName = "send_invoice_email",
+    payload = mapOf("invoice_id" to 1042)
+)
 ```
 
 ---
 
-## ⚙️ الاختبارات والبناء (Testing & Building)
+## Modules Overview
 
-```bash
-# تشغيل جميع اختبارات النواة والشبكات والـ WebSockets
-./gradlew test
+| Module | Platform | Description |
+| :--- | :--- | :--- |
+| **`hosteday-core`** | Kotlin / JVM | Configuration, URL resolver, Auth, HTTP client, Filters, Pagination & Jobs |
+| **`hosteday-realtime`** | Kotlin / JVM | Pusher v7 / Laravel Reverb WebSocket client, Private & Presence channels |
+| **`hosteday-notifications`** | Kotlin / JVM | Device token registration, topic subscription & notification API client |
+| **`hosteday-android`** | Android (API 24+) | `HostedayAndroid.initialize()`, `EncryptedSharedPreferences`, Connectivity & `FirebaseMessagingService` |
+| **`hosteday-compose`** | Android Compose | `HostedayConnectivityBanner`, `FeaturePaywallScreen` |
+| **`sample-app`** | Android App | Reference Jetpack Compose application demonstrating Auth, Live Auctions, Notifications & Developer Guide |
 
-# بناء كافة الوحدات وتطبيق العينة
-./gradlew assembleDebug
-```
-# hosteday-kotlin
+---
+
+## Running the Sample App
+
+1. Copy the example config file and fill in your HosteDay project credentials:
+   ```bash
+   cp sample-app/src/main/assets/hosteday_config.example.json sample-app/src/main/assets/hosteday_config.json
+   ```
+2. *(Optional for FCM Push)* Place your Firebase `google-services.json` inside `sample-app/google-services.json`.
+3. Build and run unit tests:
+   ```bash
+   ./gradlew test assembleDebug
+   ```
+4. Install on a connected Android device:
+   ```bash
+   ./gradlew :sample-app:installDebug
+   ```
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.

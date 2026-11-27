@@ -1,7 +1,11 @@
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
+    id("maven-publish")
 }
+
+group = "com.github.mustafa3max"
+version = "1.0.0"
 
 android {
     namespace = "com.hosteday.sdk.compose"
@@ -27,6 +31,13 @@ android {
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.8"
     }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+            withJavadocJar()
+        }
+    }
 }
 
 dependencies {
@@ -41,4 +52,28 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0")
 
     testImplementation("junit:junit:4.13.2")
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
+                from(components["release"])
+                groupId = project.group.toString()
+                artifactId = project.name
+                version = project.version.toString()
+                pom {
+                    name.set("HosteDay Compose SDK")
+                    description.set("Jetpack Compose UI widgets (Connectivity Banner, Feature Paywall) for HosteDay.")
+                    url.set("https://github.com/mustafa3max/hosteday-kotlin")
+                    licenses {
+                        license {
+                            name.set("MIT License")
+                            url.set("https://opensource.org/licenses/MIT")
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

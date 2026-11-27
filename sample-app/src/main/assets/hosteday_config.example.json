@@ -1,0 +1,15 @@
+{
+  "app_name": "your-app",
+  "slug": "your-app",
+  "base_url": "https://your-app.hosteday.com",
+  "api_token": "YOUR_HOSTEDAY_API_TOKEN",
+  "environment_id": "YOUR_ENVIRONMENT_ID",
+  "push_notifications": true,
+  "realtime_websockets": true,
+  "firebase_project_id": "your-firebase-project-id",
+  "realtime_host": "ws1.hosteday.com",
+  "realtime_port": 443,
+  "realtime_scheme": "wss",
+  "pusher_key": "YOUR_PUSHER_APP_KEY",
+  "ws_channel": "environment.YOUR_ENVIRONMENT_ID"
+}
