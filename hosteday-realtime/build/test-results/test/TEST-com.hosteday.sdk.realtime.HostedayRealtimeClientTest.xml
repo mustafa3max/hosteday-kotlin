@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hosteday.sdk.realtime.HostedayRealtimeClientTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-27T10:14:12.234Z" hostname="mustafamax" time="0.333">
+  <properties/>
+  <testcase name="testPresenceChannelMembersList" classname="com.hosteday.sdk.realtime.HostedayRealtimeClientTest" time="0.218"/>
+  <testcase name="testSwitchPresenceChannelUnsubscribesOldAndAuthorizesNewImmediately" classname="com.hosteday.sdk.realtime.HostedayRealtimeClientTest" time="0.104"/>
+  <testcase name="testReverbStringifiedPresenceAndFlutterBidEvent" classname="com.hosteday.sdk.realtime.HostedayRealtimeClientTest" time="0.006"/>
+  <testcase name="testAuthorizationDelegateFormat" classname="com.hosteday.sdk.realtime.HostedayRealtimeClientTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

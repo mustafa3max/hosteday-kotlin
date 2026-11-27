@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hosteday.sdk.notifications.HostedayNotificationClientTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-27T09:54:53.201Z" hostname="mustafamax" time="0.589">
+  <properties/>
+  <testcase name="testTopicSubscriptionInvokesPlatformHooks" classname="com.hosteday.sdk.notifications.HostedayNotificationClientTest" time="0.441"/>
+  <testcase name="testRegisterDeviceTokenSuccess" classname="com.hosteday.sdk.notifications.HostedayNotificationClientTest" time="0.013"/>
+  <testcase name="testSyncDeviceTokenGeneratesAndSendsNonEmptyDeviceId" classname="com.hosteday.sdk.notifications.HostedayNotificationClientTest" time="0.014"/>
+  <testcase name="testSignInAutomaticallySyncsDeviceTokenWithBearerAuthAndDeviceId" classname="com.hosteday.sdk.notifications.HostedayNotificationClientTest" time="0.071"/>
+  <testcase name="test404FallbackToDeviceTokens" classname="com.hosteday.sdk.notifications.HostedayNotificationClientTest" time="0.048"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

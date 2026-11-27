@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hosteday.sdk.core.HostedayUrlResolverTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-27T09:54:55.297Z" hostname="mustafamax" time="0.006">
+  <properties/>
+  <testcase name="testNormalizeWs3RealtimeHost" classname="com.hosteday.sdk.core.HostedayUrlResolverTest" time="0.0"/>
+  <testcase name="testRejectPathTraversalEncoded" classname="com.hosteday.sdk.core.HostedayUrlResolverTest" time="0.001"/>
+  <testcase name="testRejectOriginMismatch" classname="com.hosteday.sdk.core.HostedayUrlResolverTest" time="0.003"/>
+  <testcase name="testPreserveHttpAndPortForLocalhost" classname="com.hosteday.sdk.core.HostedayUrlResolverTest" time="0.0"/>
+  <testcase name="testRejectPathTraversalDotDot" classname="com.hosteday.sdk.core.HostedayUrlResolverTest" time="0.001"/>
+  <testcase name="testPreventApiDuplication" classname="com.hosteday.sdk.core.HostedayUrlResolverTest" time="0.0"/>
+  <testcase name="testRejectFragmentInUrl" classname="com.hosteday.sdk.core.HostedayUrlResolverTest" time="0.001"/>
+  <testcase name="testAutoPrependHttpsAndApiInBaseUrl" classname="com.hosteday.sdk.core.HostedayUrlResolverTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

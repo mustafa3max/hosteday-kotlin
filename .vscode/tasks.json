@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Unit Tests",
+      "type": "shell",
+      "command": "./gradlew test",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Install & Launch Sample App on Phone",
+      "type": "shell",
+      "command": "./gradlew :sample-app:installDebug && adb shell monkey -p com.hosteday.flutter -c android.intent.category.LAUNCHER 1",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Watch Hosteday Logcat",
+      "type": "shell",
+      "command": "adb logcat -s Hosteday:V AndroidRuntime:E",
+      "problemMatcher": []
+    }
+  ]
+}

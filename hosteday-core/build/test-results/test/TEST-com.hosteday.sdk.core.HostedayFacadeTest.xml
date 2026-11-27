@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hosteday.sdk.core.HostedayFacadeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-27T09:54:55.241Z" hostname="mustafamax" time="0.017">
+  <properties/>
+  <testcase name="testInFlightDeduplication" classname="com.hosteday.sdk.core.HostedayFacadeTest" time="0.011"/>
+  <testcase name="testReInitWithoutDisposeThrowsException" classname="com.hosteday.sdk.core.HostedayFacadeTest" time="0.002"/>
+  <testcase name="testInitializeAndDisposeLifecycle" classname="com.hosteday.sdk.core.HostedayFacadeTest" time="0.002"/>
+  <testcase name="testAccessBeforeInitThrowsException" classname="com.hosteday.sdk.core.HostedayFacadeTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

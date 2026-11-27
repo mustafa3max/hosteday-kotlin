@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">418691683006</string>
+    <string name="google_api_key" translatable="false">AIzaSyDcAmmLILP0jkjtnNy7GtFg8F3R-HtrpD8</string>
+    <string name="google_app_id" translatable="false">1:418691683006:android:a8fca318605be704cf44ef</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDcAmmLILP0jkjtnNy7GtFg8F3R-HtrpD8</string>
+    <string name="google_storage_bucket" translatable="false">flutter-hosteday-xdqb.firebasestorage.app</string>
+    <string name="project_id" translatable="false">flutter-hosteday-xdqb</string>
+</resources>
