@@ -1,11 +1,11 @@
 # HosteDay Kotlin & Android SDK
 
+[![](https://jitpack.io/v/mustafa3max/hosteday-kotlin.svg)](https://jitpack.io/#mustafa3max/hosteday-kotlin)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Official Kotlin and Android SDK for the **HosteDay Cloud Platform** — providing authentication, typed HTTP & filtered queries, Pusher/Reverb-compatible Realtime WebSockets & Presence channels, Firebase Cloud Messaging (FCM) push notifications, background jobs, and Jetpack Compose UI helpers.
 
 > **نظرة عامة بالعربية:** حزمة تطوير Kotlin و Android الرسمية لمنصة **HosteDay** السحابية. تدعم المصادقة الكاملة، استعلامات البيانات والفلاتر، البث الفوري وقنوات التواجد (WebSockets & Presence)، الإشعارات الفورية (FCM)، المهام الخلفية، ومكوّنات Jetpack Compose الجاهزة.
-
-[![JitPack](https://jitpack.io/v/mustafa3max/hosteday-kotlin.svg)](https://jitpack.io/#mustafa3max/hosteday-kotlin)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ---
 
